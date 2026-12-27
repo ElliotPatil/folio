@@ -1,0 +1,5 @@
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+export function renderArchive(hobbies) {
+  return `<div class="page-heading"><div><div class="eyebrow">Kept, not forgotten</div><h1>Archive</h1><p>Older pursuits stay here without taking up space in your active workspace.</p></div></div>
+  ${hobbies.length ? `<div class="record-list">${hobbies.map(h=>`<article class="record-card"><div><h3>${escapeHtml(h.name)}</h3><p>${escapeHtml(h.description)}</p><div class="record-meta">Archived ${new Date(h.archivedAt).toLocaleDateString()}</div></div><button class="small-action" data-restore-hobby="${h.id}">Restore</button></article>`).join("")}</div>` : `<div class="empty-state"><div class="empty-icon">↗</div><h3>Your archive is empty.</h3><p>When an interest is complete or no longer active, you can archive it instead of deleting it.</p></div>`}`;
+}

@@ -1,0 +1,7 @@
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+export function renderGoals(goals, hobbies) {
+  const hobbyNames = Object.fromEntries(hobbies.map(h => [h.id,h.name]));
+  const cards = goals.map(goal => `<article class="record-card"><div><h3>${escapeHtml(goal.title)}</h3><p>${escapeHtml(goal.description || "A goal worth exploring.")}</p><div class="record-meta">${escapeHtml(hobbyNames[goal.hobbyId] || "Independent goal")} · ${escapeHtml(goal.status)}${goal.targetDate ? " · Target " + escapeHtml(goal.targetDate) : ""}</div></div></article>`).join("");
+  return `<div class="page-heading"><div><div class="eyebrow">The bigger picture</div><h1>Goals</h1><p>Ambitions across your interests. Dates and milestones are optional.</p></div><button class="button" data-action="add-goal">＋ Add a goal</button></div>
+    ${cards ? `<div class="record-list">${cards}</div>` : `<div class="empty-state"><div class="empty-icon">◎</div><h3>Give an ambition a place.</h3><p>Goals can belong to a hobby or stand on their own. Keep them open-ended if that feels right.</p><button class="button" data-action="add-goal">Create a goal</button></div>`}`;
+}

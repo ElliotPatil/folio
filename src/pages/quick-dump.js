@@ -1,0 +1,6 @@
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+export function renderQuickDump(items) {
+  return `<div class="page-heading"><div><div class="eyebrow">Catch it before it goes</div><h1>Quick Dump</h1><p>A low-pressure inbox for loose ideas. Sort them when you feel like it.</p></div></div>
+    <form id="quick-dump-form" class="panel" style="margin-bottom:18px"><div class="form-field"><label for="dump-content">A thought, link, or idea</label><textarea id="dump-content" name="content" placeholder="I want to look into…"></textarea></div><div class="heading-actions" style="justify-content:flex-end;margin-top:12px"><button class="button" type="submit">Save thought</button></div></form>
+    ${items.length ? `<div class="record-list">${items.map(item=>`<article class="record-card"><div><h3>${escapeHtml(item.content)}</h3><div class="record-meta">Saved ${new Date(item.createdAt).toLocaleString()}</div></div><button class="small-action" data-delete-dump="${item.id}" aria-label="Delete thought">Delete</button></article>`).join("")}</div>` : `<div class="empty-state"><div class="empty-icon">＋</div><h3>Nothing in the inbox.</h3><p>That's okay. When a thought turns up, leave it here without needing to organise it.</p></div>`}`;
+}

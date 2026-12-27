@@ -1,0 +1,6 @@
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+export function renderHobbies(hobbies) {
+  const cards = hobbies.map(hobby => `<button class="hobby-card" data-open-hobby="${hobby.id}"><span class="card-arrow">↗</span><span class="hobby-icon">◌</span><h3>${escapeHtml(hobby.name)}</h3><p>${escapeHtml(hobby.description || "Open this folder to explore it.")}</p></button>`).join("");
+  return `<div class="page-heading"><div><div class="eyebrow">Your personal index</div><h1>Hobbies</h1><p>Every interest gets a space of its own.</p></div><button class="button" data-action="add-hobby">＋ Add a hobby</button></div>
+    ${cards ? `<div class="hobby-grid">${cards}</div>` : `<div class="empty-state"><div class="empty-icon">◌</div><h3>Make room for an interest.</h3><p>Start a folder for anything you want to explore — from running to robotics, chess to cooking.</p><button class="button" data-action="add-hobby">Create a hobby folder</button></div>`}`;
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F0E7">
+  <meta name="description" content="A personal space for everything worth pursuing.">
+  <title>FOLIO — Everything worth pursuing</title>
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/layout.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="FOLIO home">
+        <span class="brand-mark">f.</span>
+        <span class="brand-word">FOLIO<span class="brand-sub">PERSONAL INDEX</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-symbol">⌂</span>Overview</button>
+        <button class="nav-link" data-view="quick-dump"><span class="nav-symbol">＋</span>Quick Dump <span class="nav-count" id="dump-count">0</span></button>
+        <button class="nav-link" data-view="hobbies"><span class="nav-symbol">▦</span>Hobbies</button>
+        <button class="nav-link" data-view="goals"><span class="nav-symbol">◎</span>Goals</button>
+        <button class="nav-link" data-view="archive"><span class="nav-symbol">↗</span>Archive</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">A place for the things<br>you want to explore.</div>
+        <div class="local-status"><span class="status-dot"></span> Stored on this device</div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="topbar-context" id="topbar-context">YOUR PERSONAL SPACE</div>
+        <button class="topbar-add" data-action="add-hobby"><span>＋</span> Add a hobby</button>
+      </header>
+      <section class="page-content" id="app" aria-live="polite">
+        <div class="loading-state">Opening your space…</div>
+      </section>
+      <footer class="app-footer">FOLIO <span>·</span> YOURS TO SHAPE</footer>
+    </main>
+  </div>
+  <dialog class="modal" id="modal">
+    <form method="dialog" class="modal-card" id="modal-form">
+      <button class="modal-close" value="cancel" aria-label="Close">×</button>
+      <div id="modal-content"></div>
+    </form>
+  </dialog>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
